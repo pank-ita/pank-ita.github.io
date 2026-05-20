@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oakland County Coworking Spaces — Side-by-Side Comparison</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ee;
+    --surface: #ffffff;
+    --border: #e0dbd3;
+    --ink: #1a1612;
+    --ink-2: #5a5048;
+    --ink-3: #968b80;
+    --accent: #c84b2f;
+    --accent-2: #2b6b5a;
+    --accent-3: #3a5fa8;
+    --accent-4: #8b5cf6;
+    --accent-5: #d97706;
+    --accent-6: #059669;
+    --yes: #2b6b5a;
+    --no: #c84b2f;
+    --partial: #d97706;
+    --tag-local: #e8f4f0;
+    --tag-local-text: #2b6b5a;
+    --tag-national: #e8eef8;
+    --tag-national-text: #3a5fa8;
+    --tag-womens: #fce8e3;
+    --tag-womens-text: #c84b2f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: #f5f2ee;
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.18;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.04;
+  }
+  .header-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.1;
+    margin-bottom: 0.6rem;
+  }
+  header p {
+    font-size: 0.9rem;
+    color: #c8c0b6;
+    max-width: 520px;
+    line-height: 1.5;
+  }
+
+  /* FILTERS */
+  .filters {
+    padding: 1.2rem 2rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .filter-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+    font-weight: 600;
+    margin-right: 0.25rem;
+  }
+  .filter-btn {
+    border: 1.5px solid var(--border);
+    background: transparent;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink-2);
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+  .filter-btn.active {
+    background: var(--ink);
+    color: #f5f2ee;
+    border-color: var(--ink);
+  }
+  .filter-btn:hover:not(.active) {
+    border-color: var(--ink-2);
+    color: var(--ink);
+  }
+
+  /* LEGEND */
+  .legend {
+    padding: 0.75rem 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--ink-3);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.35rem; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-yes { background: var(--yes); }
+  .dot-no { background: var(--no); }
+  .dot-partial { background: var(--partial); }
+
+  /* MAIN GRID */
+  .main { padding: 1.5rem 2rem 3rem; }
+
+  /* SPACE CARDS — stacked layout */
+  .space-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .space-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+  .space-card.hidden { display: none; }
+
+  .card-header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    padding: 1.2rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--border);
+    line-height: 1;
+    min-width: 2.5rem;
+  }
+  .card-title-block h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 0.2rem;
+  }
+  .card-meta {
+    font-size: 0.78rem;
+    color: var(--ink-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .tag {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .tag-local { background: var(--tag-local); color: var(--tag-local-text); }
+  .tag-national { background: var(--tag-national); color: var(--tag-national-text); }
+  .tag-womens { background: var(--tag-womens); color: var(--tag-womens-text); }
+
+  .card-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    align-items: flex-end;
+  }
+  .price-badge {
+    background: var(--ink);
+    color: #f5f2ee;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  /* PRICING TABLE */
+  .pricing-section { padding: 1rem 1.5rem 0; }
+  .pricing-section h3 {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-3);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .plan-tile {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem;
+  }
+  .plan-name {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    margin-bottom: 0.3rem;
+  }
+  .plan-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .plan-unit {
+    font-size: 0.68rem;
+    color: var(--ink-3);
+    margin-left: 0.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+  }
+  .plan-note {
+    font-size: 0.7rem;
+    color: var(--ink-3);
+    margin-top: 0.35rem;
+    line-height: 1.4;
+  }
+
+  /* AMENITIES + EXTRAS */
+  .details-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 600px) {
+    .details-row { grid-template-columns: 1fr; }
+  }
+
+  .details-col {
+    padding: 0.9rem 1.5rem 1.2rem;
+  }
+  .details-col:first-child { border-right: 1px solid var(--border); }
+  .details-col h3 {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-3);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+  .amenity-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .amenity {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+  .am-yes { background: #e8f4f0; color: var(--yes); }
+  .am-no { background: #fce8e3; color: var(--no); text-decoration: line-through; opacity: 0.7; }
+  .am-partial { background: #fef3e2; color: var(--partial); }
+
+  .extras-list { list-style: none; }
+  .extras-list li {
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.4;
+  }
+  .extras-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+  }
+
+  /* CONTRACT ROW */
+  .contract-row {
+    border-top: 1px solid var(--border);
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+    background: #faf9f7;
+  }
+  .contract-item {
+    font-size: 0.75rem;
+    color: var(--ink-2);
+  }
+  .contract-item strong {
+    display: block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+  }
+
+  /* QUICK COMPARE */
+  .compare-section {
+    margin-top: 2.5rem;
+  }
+  .compare-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .compare-table-wrap { overflow-x: auto; }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    min-width: 700px;
+  }
+  .compare-table th {
+    background: var(--ink);
+    color: #f5f2ee;
+    padding: 0.6rem 0.85rem;
+    text-align: left;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+  .compare-table th:first-child { width: 160px; }
+  .compare-table td {
+    padding: 0.55rem 0.85rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .compare-table tr:nth-child(even) td { background: #faf9f7; }
+  .compare-table td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .sym-yes { color: var(--yes); font-weight: 700; }
+  .sym-no { color: var(--no); }
+  .sym-partial { color: var(--partial); }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    margin: 2rem 0 0;
+    padding: 1rem 1.5rem;
+    background: #fef3e2;
+    border-left: 3px solid var(--partial);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.76rem;
+    color: #7a5c20;
+    line-height: 1.5;
+  }
+
+  /* ACTIVE FILTER HIGHLIGHT */
+  .space-card[data-type="local"].filter-local,
+  .space-card[data-type="national"].filter-national,
+  .space-card[data-type="womens"].filter-womens {
+    ring: 2px solid var(--accent);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Oakland County, Michigan</div>
+  <h1>Coworking Spaces<br><em>Side-by-Side</em></h1>
+  <p>Pricing, packages, amenities, and contract terms for every major coworking space in Oakland County. Data researched May 2026 — always verify directly with each space.</p>
+</header>
+
+<div class="filters">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" onclick="filterCards('all', this)">All Spaces</button>
+  <button class="filter-btn" onclick="filterCards('local', this)">🌿 Local / Indie</button>
+  <button class="filter-btn" onclick="filterCards('national', this)">🏢 National Chain</button>
+  <button class="filter-btn" onclick="filterCards('womens', this)">🌸 Women-Focused</button>
+</div>
+
+<div class="legend">
+  <span class="filter-label">Legend:</span>
+  <div class="legend-item"><div class="dot dot-yes"></div> Included</div>
+  <div class="legend-item"><div class="dot dot-no"></div> Not Available / Extra Cost</div>
+  <div class="legend-item"><div class="dot dot-partial"></div> Limited / Add-On Available</div>
+</div>
+
+<div class="main">
+
+  <!-- ─── 1. 429 MAIN ─────────────────────────────────────── -->
+  <div class="space-card" data-type="local" data-id="429main">
+    <div class="card-header">
+      <div class="card-num">01</div>
+      <div class="card-title-block">
+        <h2>429 MAIN</h2>
+        <div class="card-meta">
+          <span>429 S. Main St, Rochester, MI 48307</span>
+          <span class="tag tag-local">Local / Indie</span>
+          <span class="tag tag-local" style="background:#f0ece8;color:#7a6b5a;">Downtown Rochester</span>
+        </div>
+      </div>
+      <div class="card-badges">
+        <div class="price-badge">From $30/day</div>
+        <div class="price-badge" style="background:#e8f4f0;color:var(--yes);">From $75/mo virtual</div>
+      </div>
+    </div>
+
+    <div class="pricing-section">
+      <h3>Plans &amp; Pricing</h3>
+      <div class="plans-grid">
+        <div class="plan-tile">
+          <div class="plan-name">Day Pass</div>
+          <div class="plan-price">$30<span class="plan-unit">/day</span></div>
+          <div class="plan-note">Common space access, 1 person</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Virtual Mailbox</div>
+          <div class="plan-price">$75<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Business address + 1 day pass/month + mail service</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Junior Part-Timer</div>
+          <div class="plan-price">~$129<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">10 business-hour days/month, hot desk</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Part-Timer</div>
+          <div class="plan-price">~$175<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Business-hour access, hot desk (unassigned)</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Flex Worker</div>
+          <div class="plan-price">$325<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">24/7 access, hot desk, printing included</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Multi-Member Flex</div>
+          <div class="plan-price">~$400<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Up to 3 people same company, 1 in space/day</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Private Office</div>
+          <div class="plan-price">Custom</div>
+          <div class="plan-note">24/7 access, furnished, cleaning included, priority conf rooms</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Meeting Room</div>
+          <div class="plan-price">$40<span class="plan-unit">/hr</span></div>
+          <div class="plan-note">Seats up to 10; no membership required</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-row">
+      <div class="details-col">
+        <h3>Amenities</h3>
+        <div class="amenity-list">
+          <span class="amenity am-yes">High-Speed WiFi</span>
+          <span class="amenity am-yes">Complimentary Coffee &amp; Tea</span>
+          <span class="amenity am-yes">Snacks</span>
+          <span class="amenity am-yes">Printing/Copying</span>
+          <span class="amenity am-yes">Meeting Rooms</span>
+          <span class="amenity am-yes">Mail Services</span>
+          <span class="amenity am-yes">24/7 Access (Flex+)</span>
+          <span class="amenity am-yes">Networking Events</span>
+          <span class="amenity am-yes">Event Venue (85 guests)</span>
+          <span class="amenity am-yes">Photography Sessions</span>
+          <span class="amenity am-yes">Outdoor Space</span>
+          <span class="amenity am-yes">Free Parking</span>
+          <span class="amenity am-yes">Downtown Location</span>
+          <span class="amenity am-partial">Dedicated Desks (Coming Soon)</span>
+          <span class="amenity am-no">Podcast Studio</span>
+          <span class="amenity am-no">Receptionist</span>
+        </div>
+      </div>
+      <div class="details-col">
+        <h3>Extra Costs &amp; Notes</h3>
+        <ul class="extras-list">
+          <li>Printing beyond plan allowance is pay-as-you-go (Part-Timer tier)</li>
+          <li>Guest day passes discounted for members</li>
+          <li>Nonprofit / 501(c)(3) orgs can request discounted meeting room rates</li>
+          <li>Photography sessions available as add-on (separate package)</li>
+          <li>Private office buildout possible for tenants</li>
+          <li>Member-exclusive downtown Rochester promotions included</li>
+        </ul>
+      </div>
+    </div>
+    <div class="contract-row">
+      <div class="contract-item"><strong>Contract Length</strong>Month-to-month</div>
+      <div class="contract-item"><strong>Deposit</strong>Not publicly stated</div>
+      <div class="contract-item"><strong>Access Hours</strong>24/7 for Flex+; business hours for Part-Timer</div>
+      <div class="contract-item"><strong>Best For</strong>Freelancers, entrepreneurs, small teams in Rochester</div>
+    </div>
+  </div>
+
+  <!-- ─── 2. HUBWORX360 ─────────────────────────────────── -->
+  <div class="space-card" data-type="local" data-id="hubworx">
+    <div class="card-header">
+      <div class="card-num">02</div>
+      <div class="card-title-block">
+        <h2>HUBworX360</h2>
+        <div class="card-meta">
+          <span>360 E. Maple Rd, Suite A, Troy, MI 48083</span>
+          <span class="tag tag-local">Local / Indie</span>
+          <span class="tag tag-local" style="background:#f0ece8;color:#7a6b5a;">Troy</span>
+        </div>
+      </div>
+      <div class="card-badges">
+        <div class="price-badge">From $50/mo virtual</div>
+        <div class="price-badge" style="background:#e8f4f0;color:var(--yes);">From $160/mo cowork</div>
+      </div>
+    </div>
+
+    <div class="pricing-section">
+      <h3>Plans &amp; Pricing</h3>
+      <div class="plans-grid">
+        <div class="plan-tile">
+          <div class="plan-name">Virtual Hub</div>
+          <div class="plan-price">$50<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Mailing address, mail/package handling &amp; alerts; pickup 8am–4pm</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">HUB Start</div>
+          <div class="plan-price">$160<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Open workspace, Mon–Fri 8am–6pm, 2 hrs phone booth/mo</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">HUB Suite B</div>
+          <div class="plan-price">$680<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Dedicated private office for 1–3 people, 24/7 access</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">HUB Suite A</div>
+          <div class="plan-price">$880<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Dedicated private office for 3–5 people, 24/7 access</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Conference Room</div>
+          <div class="plan-price">$75<span class="plan-unit">/hr</span></div>
+          <div class="plan-note">Up to 8 people; TV monitor &amp; whiteboard; 1-hr minimum</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Event Rental</div>
+          <div class="plan-price">$135<span class="plan-unit">/hr</span></div>
+          <div class="plan-note">Up to 40 people; catering available</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-row">
+      <div class="details-col">
+        <h3>Amenities</h3>
+        <div class="amenity-list">
+          <span class="amenity am-yes">Free Parking</span>
+          <span class="amenity am-yes">High-Speed WiFi</span>
+          <span class="amenity am-yes">Signature HUBworX360 Coffee &amp; Tea</span>
+          <span class="amenity am-yes">Printer Access</span>
+          <span class="amenity am-yes">Business Address (Troy)</span>
+          <span class="amenity am-yes">Phone Booth</span>
+          <span class="amenity am-yes">Reception Services (Suite plans)</span>
+          <span class="amenity am-yes">Mail &amp; Package Handling</span>
+          <span class="amenity am-yes">Event Space</span>
+          <span class="amenity am-yes">Catering Options</span>
+          <span class="amenity am-yes">24/7 Access (Suite plans)</span>
+          <span class="amenity am-yes">VIP Events (Suite members)</span>
+          <span class="amenity am-partial">Conference Room Use (limited hrs in basic plans)</span>
+          <span class="amenity am-partial">Phone Booth (2 hrs/mo in HUB Start)</span>
+        </div>
+      </div>
+      <div class="details-col">
+        <h3>Extra Costs &amp; Notes</h3>
+        <ul class="extras-list">
+          <li>Conference room add-on available for Virtual Hub members at member discount rate</li>
+          <li>Suite plans include unlimited phone booth; HUB Start is capped at 2 hrs/mo</li>
+          <li>Catering available for event rentals (see their Discover menu)</li>
+          <li>HUB Start is weekday only (8am–6pm); no 24/7 access at this tier</li>
+          <li>Suite plans include reception services; HUB Start does not</li>
+          <li>Detroit-themed space — named workspaces like Book Cadillac Warehouse &amp; DIA Café</li>
+        </ul>
+      </div>
+    </div>
+    <div class="contract-row">
+      <div class="contract-item"><strong>Contract Length</strong>Month-to-month (community guidelines apply)</div>
+      <div class="contract-item"><strong>Access Hours</strong>M–F 8am–4pm general; 24/7 for Suite holders</div>
+      <div class="contract-item"><strong>Payment Methods</strong>Cash, Check, MC, Visa, Amex, Discover, PayPal, eCheck</div>
+      <div class="contract-item"><strong>Best For</strong>Solo workers, small teams wanting Detroit-themed vibe</div>
+    </div>
+  </div>
+
+  <!-- ─── 3. FOLIO BERKLEY ──────────────────────────────── -->
+  <div class="space-card" data-type="local" data-id="folio">
+    <div class="card-header">
+      <div class="card-num">03</div>
+      <div class="card-title-block">
+        <h2>Folio Offices — Berkley</h2>
+        <div class="card-meta">
+          <span>2838 Coolidge Hwy, Berkley, MI 48072</span>
+          <span class="tag tag-local">Local / Indie</span>
+          <span class="tag tag-local" style="background:#f0ece8;color:#7a6b5a;">Downtown Berkley</span>
+        </div>
+      </div>
+      <div class="card-badges">
+        <div class="price-badge">From $16/day</div>
+        <div class="price-badge" style="background:#e8f4f0;color:var(--yes);">From $150/mo open seat</div>
+      </div>
+    </div>
+
+    <div class="pricing-section">
+      <h3>Plans &amp; Pricing</h3>
+      <div class="plans-grid">
+        <div class="plan-tile">
+          <div class="plan-name">Day Pass</div>
+          <div class="plan-price">$16<span class="plan-unit">/day</span></div>
+          <div class="plan-note">Open seating, fast WiFi, coffee; no membership needed</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Open Seating</div>
+          <div class="plan-price">$150<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Guaranteed open seat, 24/7 access</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Private Office</div>
+          <div class="plan-price">From $600<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Locking private office; desk, chair, storage drawer, lamp; mail service included</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Team Office</div>
+          <div class="plan-price">From $1,100<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">2–8 people; furnished w/ desks, filing cabinets, chairs; customizable</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Conf. Room (Biz Hrs)</div>
+          <div class="plan-price">$60<span class="plan-unit">/hr</span></div>
+          <div class="plan-note">Up to 8 people; whiteboard, flatscreen TV; no membership required</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Conf. Room (Off-Hrs)</div>
+          <div class="plan-price">$120<span class="plan-unit">/hr</span></div>
+          <div class="plan-note">Weekends &amp; non-business hours</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-row">
+      <div class="details-col">
+        <h3>Amenities</h3>
+        <div class="amenity-list">
+          <span class="amenity am-yes">24/7 Access (members)</span>
+          <span class="amenity am-yes">Free Parking</span>
+          <span class="amenity am-yes">Fiber Internet</span>
+          <span class="amenity am-yes">Unlimited Coffee, Tea, Snacks</span>
+          <span class="amenity am-yes">Printing Services</span>
+          <span class="amenity am-yes">Mail Services (private office+)</span>
+          <span class="amenity am-yes">Mailbox</span>
+          <span class="amenity am-yes">Phone Rooms (Booths)</span>
+          <span class="amenity am-yes">Conference Room Booking</span>
+          <span class="amenity am-yes">Outdoor Workspace</span>
+          <span class="amenity am-yes">Podcast Room</span>
+          <span class="amenity am-yes">Dog Friendly</span>
+          <span class="amenity am-yes">Lounge + Kitchen</span>
+          <span class="amenity am-yes">Lockable Cabinets</span>
+          <span class="amenity am-yes">Whiteboards</span>
+            <span class="amenity am-yes">Monitors Available</span>
+          <span class="amenity am-no">Receptionist</span>
+        </div>
+      </div>
+      <div class="details-col">
+        <h3>Extra Costs &amp; Notes</h3>
+        <ul class="extras-list">
+          <li>6-month commitment promotion: sign for 6 months and first month is free (open seating)</li>
+          <li>Ancillary services (e.g. lockers) negotiated individually</li>
+          <li>Off-hours conference room rate doubles to $120/hr (weekends/evenings)</li>
+          <li>Day passes limited to business hours; 24/7 access reserved for monthly members</li>
+          <li>Ferndale location (Woodward Ave) also available — separate pricing may vary</li>
+          <li>QR code entry system for members</li>
+        </ul>
+      </div>
+    </div>
+    <div class="contract-row">
+      <div class="contract-item"><strong>Contract Length</strong>Month-to-month; 6-month discount available</div>
+      <div class="contract-item"><strong>Special Offer</strong>1 month free with 6-month commitment (open seating)</div>
+      <div class="contract-item"><strong>Access Hours</strong>24/7 for members; business hours for day passes</div>
+      <div class="contract-item"><strong>Best For</strong>Freelancers, dog owners, walkable neighborhood feel</div>
+    </div>
+  </div>
+
+  <!-- ─── 4. OFFICE EVOLUTION TROY ─────────────────────── -->
+  <div class="space-card" data-type="national" data-id="oe">
+    <div class="card-header">
+      <div class="card-num">04</div>
+      <div class="card-title-block">
+        <h2>Office Evolution — Troy</h2>
+        <div class="card-meta">
+          <span>801 W. Big Beaver Rd, Suite 300, Troy, MI 48084</span>
+          <span class="tag tag-national">National Franchise</span>
+          <span class="tag tag-local" style="background:#f0ece8;color:#7a6b5a;">Troy / Big Beaver</span>
+        </div>
+      </div>
+      <div class="card-badges">
+        <div class="price-badge">From $39/mo virtual</div>
+        <div class="price-badge" style="background:#e8eef8;color:var(--accent-3);">75+ locations nationwide</div>
+      </div>
+    </div>
+
+    <div class="pricing-section">
+      <h3>Plans &amp; Pricing</h3>
+      <div class="plans-grid">
+        <div class="plan-tile">
+          <div class="plan-name">Virtual Office</div>
+          <div class="plan-price">From $39<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Business address, mail handling; "Coworking Plus" adds Google Business Profile use</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Coworking</div>
+          <div class="plan-price">From $129<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Shared space, business hours access</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Dedicated Desk</div>
+          <div class="plan-price">~$235<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Assigned desk; personalized workspace; leave equipment overnight</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Day Office</div>
+          <div class="plan-price">$90<span class="plan-unit">/day</span></div>
+          <div class="plan-note">Private office for the day; also $10/hr minimum</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Private Office</div>
+          <div class="plan-price">From $850<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Dedicated private office; scalable; customize decor</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Meeting Room</div>
+          <div class="plan-price">From $35<span class="plan-unit">/hr</span></div>
+          <div class="plan-note">Up to 40 people; training space also available</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-row">
+      <div class="details-col">
+        <h3>Amenities</h3>
+        <div class="amenity-list">
+          <span class="amenity am-yes">High-Speed Internet</span>
+          <span class="amenity am-yes">Gourmet Coffee &amp; Water</span>
+          <span class="amenity am-yes">Printing / Scanning</span>
+          <span class="amenity am-yes">Meeting Rooms</span>
+          <span class="amenity am-yes">Phone Booths</span>
+          <span class="amenity am-yes">Lounge Areas</span>
+          <span class="amenity am-yes">Community Kitchen</span>
+          <span class="amenity am-yes">Free Parking</span>
+          <span class="amenity am-yes">Business Address</span>
+          <span class="amenity am-yes">Receptionist / Front Desk</span>
+          <span class="amenity am-yes">Podcast Studio</span>
+          <span class="amenity am-yes">Nationwide Network Access</span>
+          <span class="amenity am-yes">Snack Options</span>
+          <span class="amenity am-yes">External Monitor (Day Office)</span>
+          <span class="amenity am-yes">Natural Light in Select Offices</span>
+          <span class="amenity am-partial">After-Hours Access (contact for options)</span>
+        </div>
+      </div>
+      <div class="details-col">
+        <h3>Extra Costs &amp; Notes</h3>
+        <ul class="extras-list">
+          <li>"Coworking Plus" plan adds verified Google Business Profile capability (costs more than base coworking)</li>
+          <li>Snacks available but may be paid beyond complimentary beverages</li>
+          <li>Nationally, Office Evolution offers part-time and flex options — confirm current Troy tiers directly</li>
+          <li>Private offices can be personalized and decorated; decor not provided</li>
+          <li>Franchise-owned locally; locally operated by Troy-specific management</li>
+          <li>Access to nationwide network of 75+ locations is a key differentiator</li>
+        </ul>
+      </div>
+    </div>
+    <div class="contract-row">
+      <div class="contract-item"><strong>Contract Length</strong>Flexible; no long-term commitment required</div>
+      <div class="contract-item"><strong>Access Hours</strong>M–F 8am–5pm; contact for extended options</div>
+      <div class="contract-item"><strong>Network Perk</strong>Access to 75+ Office Evolution locations in North America</div>
+      <div class="contract-item"><strong>Best For</strong>Professionals needing multi-city access; small business owners</div>
+    </div>
+  </div>
+
+  <!-- ─── 5. REGUS BLOOMFIELD HILLS ─────────────────────── -->
+  <div class="space-card" data-type="national" data-id="regus">
+    <div class="card-header">
+      <div class="card-num">05</div>
+      <div class="card-title-block">
+        <h2>Regus — Bloomfield Hills</h2>
+        <div class="card-meta">
+          <span>Woodward Ave, Bloomfield Hills, MI</span>
+          <span class="tag tag-national">National Chain</span>
+          <span class="tag tag-local" style="background:#f0ece8;color:#7a6b5a;">Bloomfield Hills</span>
+        </div>
+      </div>
+      <div class="card-badges">
+        <div class="price-badge">Cowork from $219/mo</div>
+        <div class="price-badge" style="background:#e8eef8;color:var(--accent-3);">3,000+ locations global</div>
+      </div>
+    </div>
+
+    <div class="pricing-section">
+      <h3>Plans &amp; Pricing (based on 24-month contract; shorter terms higher)</h3>
+      <div class="plans-grid">
+        <div class="plan-tile">
+          <div class="plan-name">Virtual Office</div>
+          <div class="plan-price">From $75<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Business address; Virtual Office Plus includes 5 days/mo office/cowork access + lounge access</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Coworking / Hot Desk</div>
+          <div class="plan-price">$219<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Dedicated desk in open-plan workspace; based on 24-mo term</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Cowork Memberships</div>
+          <div class="plan-price">Varies</div>
+          <div class="plan-note">5-day, 10-day, or unlimited days/month across all Regus locations</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Private Office</div>
+          <div class="plan-price">From $235<span class="plan-unit">/mo pp</span></div>
+          <div class="plan-note">Per person rate; 24-mo contract base; move-in ready; scalable</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Day Office</div>
+          <div class="plan-price">On Request</div>
+          <div class="plan-note">Book via Regus app, online, or phone by hour or day</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Meeting Rooms</div>
+          <div class="plan-price">By Hour</div>
+          <div class="plan-note">Available globally; book via app</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-row">
+      <div class="details-col">
+        <h3>Amenities</h3>
+        <div class="amenity-list">
+          <span class="amenity am-yes">On-Site Parking</span>
+          <span class="amenity am-yes">Commercial WiFi</span>
+          <span class="amenity am-yes">Hot Drinks / Kitchen</span>
+          <span class="amenity am-yes">Business Lounge</span>
+          <span class="amenity am-yes">Small Gym (in building)</span>
+          <span class="amenity am-yes">Self-Service Café (Bloomfield Deli)</span>
+          <span class="amenity am-yes">Reception Services</span>
+          <span class="amenity am-yes">Meeting Rooms</span>
+          <span class="amenity am-yes">Breakout Areas</span>
+          <span class="amenity am-yes">Networking Events</span>
+          <span class="amenity am-yes">Global Network 3,000+ Locations</span>
+          <span class="amenity am-yes">App-Based Booking</span>
+          <span class="amenity am-yes">IT Support Available</span>
+          <span class="amenity am-partial">Printing (typically add-on or limited)</span>
+        </div>
+      </div>
+      <div class="details-col">
+        <h3>Extra Costs &amp; Notes</h3>
+        <ul class="extras-list">
+          <li><strong>⚠️ Contract warning:</strong> Prices are based on 24-month contracts — month-to-month rates are significantly higher</li>
+          <li>Retainer / deposit fees often required; read agreement carefully</li>
+          <li>Additional services (phone answering, mail forwarding, IT) are add-ons billed separately</li>
+          <li>Late fees and billing disputes have been cited in user reviews — verify payment system carefully before signing</li>
+          <li>Virtual Office Plus includes lounge access + 5 days office/cowork; standard Virtual Office does not</li>
+          <li>Regus operates under IWG Group with West Bloomfield location also available nearby</li>
+        </ul>
+      </div>
+    </div>
+    <div class="contract-row">
+      <div class="contract-item"><strong>Contract Length</strong>Minimum 1 month; best prices at 24-month term</div>
+      <div class="contract-item"><strong>⚠️ Note</strong>Shorter terms cost significantly more per month</div>
+      <div class="contract-item"><strong>Network Perk</strong>3,000+ locations worldwide via Regus app</div>
+      <div class="contract-item"><strong>Best For</strong>Travelers; companies needing global footprint</div>
+    </div>
+  </div>
+
+  <!-- ─── 6. AMERICENTER NOVI ───────────────────────────── -->
+  <div class="space-card" data-type="national" data-id="ameri">
+    <div class="card-header">
+      <div class="card-num">06</div>
+      <div class="card-title-block">
+        <h2>AmeriCenter — Novi</h2>
+        <div class="card-meta">
+          <span>28175 Haggerty Rd, Novi, MI 48375</span>
+          <span class="tag tag-national">Regional Chain (MI/IL/OH)</span>
+          <span class="tag tag-local" style="background:#f0ece8;color:#7a6b5a;">Novi</span>
+        </div>
+      </div>
+      <div class="card-badges">
+        <div class="price-badge">Private Office from $895/mo</div>
+        <div class="price-badge" style="background:#e8eef8;color:var(--accent-3);">Virtual from $195/mo</div>
+      </div>
+    </div>
+
+    <div class="pricing-section">
+      <h3>Plans &amp; Pricing</h3>
+      <div class="plans-grid">
+        <div class="plan-tile">
+          <div class="plan-name">Mailing Address</div>
+          <div class="plan-price">Custom</div>
+          <div class="plan-note">Address only; contact for rate</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Virtual Office</div>
+          <div class="plan-price">From $195<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Address + occasional private office/meeting room use (hourly)</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Private Day Office</div>
+          <div class="plan-price">$240<span class="plan-unit">/day</span></div>
+          <div class="plan-note">Full-day private office rental; no monthly commitment</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Private Office</div>
+          <div class="plan-price">From $895<span class="plan-unit">/mo</span></div>
+          <div class="plan-note">Dedicated furnished office; flexible lease terms; scalable</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Team Room</div>
+          <div class="plan-price">Custom</div>
+          <div class="plan-note">Larger suites for small teams; contact for pricing</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Meeting Room</div>
+          <div class="plan-price">From $40<span class="plan-unit">/hr</span></div>
+          <div class="plan-note">6 to 24 people; professional setup</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details-row">
+      <div class="details-col">
+        <h3>Amenities</h3>
+        <div class="amenity-list">
+          <span class="amenity am-yes">Beverage Services</span>
+          <span class="amenity am-yes">Business Address</span>
+          <span class="amenity am-yes">Reception / Front Desk Staff</span>
+          <span class="amenity am-yes">Mail Handling</span>
+          <span class="amenity am-yes">Meeting Rooms (6–24 people)</span>
+          <span class="amenity am-yes">Full-Service Building</span>
+          <span class="amenity am-yes">Professional Environment</span>
+          <span class="amenity am-yes">Ample Parking</span>
+          <span class="amenity am-yes">Near I-275, M-5, I-96, I-696</span>
+          <span class="amenity am-yes">Clean &amp; Well-Maintained</span>
+          <span class="amenity am-partial">Coworking Open Seating (limited / contact)</span>
+          <span class="amenity am-no">24/7 Access Not Confirmed</span>
+          <span class="amenity am-no">Podcast Studio</span>
+          <span class="amenity am-no">Dog Friendly</span>
+        </div>
+      </div>
+      <div class="details-col">
+        <h3>Extra Costs &amp; Notes</h3>
+        <ul class="extras-list">
+          <li>AmeriCenter is more of a traditional executive suite provider — less "coworking community" culture</li>
+          <li>No open hot-desk coworking plan publicly listed; primary focus is private offices + virtual</li>
+          <li>Day Office rate of $240/day is on the higher end for drop-in use</li>
+          <li>Flexible lease terms are a key selling point vs. traditional office leases</li>
+          <li>Also has locations in Bloomfield Hills, Troy, and Southfield within Oakland/Wayne County area</li>
+          <li>Long-tenured members note exceptional front desk service</li>
+        </ul>
+      </div>
+    </div>
+    <div class="contract-row">
+      <div class="contract-item"><strong>Contract Length</strong>Flexible lease terms; month-to-month available</div>
+      <div class="contract-item"><strong>Access Hours</strong>Business hours; after-hours by arrangement</div>
+      <div class="contract-item"><strong>Locations</strong>Also in Bloomfield Hills, Troy, Southfield</div>
+      <div class="contract-item"><strong>Best For</strong>Established small businesses wanting professional address + private office</div>
+    </div>
+  </div>
+
+  <!-- ─── 7. SHEHIVE FERNDALE ───────────────────────────── -->
+  <div class="space-card" data-type="womens" data-id="shehive">
+    <div class="card-header">
+      <div class="card-num">07</div>
+      <div class="card-title-block">
+        <h2>SheHive</h2>
+        <div class="card-meta">
+          <span>800 Hilton Rd, Suite 6, Ferndale, MI 48220</span>
+          <span class="tag tag-womens">Women-Focused</span>
+          <span class="tag tag-local" style="background:#f0ece8;color:#7a6b5a;">Ferndale (near Oakland border)</span>
+        </div>
+      </div>
+      <div class="card-badges">
+        <div class="price-badge" style="background:#fce8e3;color:var(--accent);">Women's Community</div>
+        <div class="price-badge" style="background:#f0ece8;color:#7a6b5a;">24/7 Open</div>
+      </div>
+    </div>
+
+    <div class="pricing-section">
+      <h3>Plans &amp; Pricing</h3>
+      <div class="plans-grid">
+        <div class="plan-tile">
+          <div class="plan-name">Membership</div>
+          <div class="plan-price">Contact</div>
+          <div class="plan-note">Pricing not publicly listed — contact directly at (313) 312-0019</div>
+        </div>
+        <div class="plan-tile">
+          <div class="plan-name">Classes &amp; Coaching</div>
+          <div class="plan-price">Varies</div>
+          <div class="plan-note">Women's empowerment classes, coaching, and social connection events</div>
+        </div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--ink-3);margin-top:0.5rem;margin-bottom:1rem;">⚠️ SheHive does not publicly post detailed coworking membership pricing. Call or visit for current rates.</p>
+    </div>
+
+    <div class="details-row">
+      <div class="details-col">
+        <h3>What's Known</h3>
+        <div class="amenity-list">
+          <span class="amenity am-yes">Women's Community Focus</span>
+          <span class="amenity am-yes">24/7 Access (listed hours)</span>
+          <span class="amenity am-yes">Empowerment Classes</span>
+          <span class="amenity am-yes">Coaching Programs</span>
+          <span class="amenity am-yes">Social Networking Events</span>
+          <span class="amenity am-yes">Self-Empowerment Programming</span>
+        </div>
+      </div>
+      <div class="details-col">
+        <h3>Notes</h3>
+        <ul class="extras-list">
+          <li>Launched in 2016; expanded 2017</li>
+          <li>Ferndale location — technically just south of Oakland County but commonly included in Oakland County coworking lists</li>
+          <li>Focus is on women's community, growth, and connection — not a traditional coworking space</li>
+          <li>Contact: (313) 312-0019</li>
+        </ul>
+      </div>
+    </div>
+    <div class="contract-row">
+      <div class="contract-item"><strong>Contract Length</strong>Not publicly stated</div>
+      <div class="contract-item"><strong>Best For</strong>Women entrepreneurs and professionals seeking community</div>
+    </div>
+  </div>
+
+  <!-- ─── QUICK COMPARE TABLE ──────────────────────────── -->
+  <div class="compare-section">
+    <h2>Quick Comparison Matrix</h2>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>429 Main<br><small style="opacity:.6">Rochester</small></th>
+            <th>HUBworX360<br><small style="opacity:.6">Troy</small></th>
+            <th>Folio Berkley<br><small style="opacity:.6">Berkley</small></th>
+            <th>Office Evolution<br><small style="opacity:.6">Troy</small></th>
+            <th>Regus<br><small style="opacity:.6">Bloomfield Hills</small></th>
+            <th>AmeriCenter<br><small style="opacity:.6">Novi</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Entry Price (Cheapest Option)</td>
+            <td>$30/day</td>
+            <td>$50/mo virtual</td>
+            <td>$16/day</td>
+            <td>$39/mo virtual</td>
+            <td>$75/mo virtual</td>
+            <td>$195/mo virtual</td>
+          </tr>
+          <tr>
+            <td>Open Cowork Monthly</td>
+            <td>~$129/mo</td>
+            <td>$160/mo</td>
+            <td>$150/mo</td>
+            <td>$129/mo</td>
+            <td>$219/mo*</td>
+            <td>Not listed</td>
+          </tr>
+          <tr>
+            <td>Private Office Monthly</td>
+            <td>Custom</td>
+            <td>From $680/mo</td>
+            <td>From $600/mo</td>
+            <td>From $850/mo</td>
+            <td>From $235/mo pp*</td>
+            <td>From $895/mo</td>
+          </tr>
+          <tr>
+            <td>Meeting Room / Conf.</td>
+            <td>$40/hr</td>
+            <td>$75/hr</td>
+            <td>$60/hr (biz hrs)<br>$120/hr (off-hrs)</td>
+            <td>From $35/hr</td>
+            <td>By request</td>
+            <td>$40/hr</td>
+          </tr>
+          <tr>
+            <td>Virtual Office</td>
+            <td><span class="sym-yes">✓</span> $75/mo</td>
+            <td><span class="sym-yes">✓</span> $50/mo</td>
+            <td><span class="sym-partial">~</span> Via mailbox</td>
+            <td><span class="sym-yes">✓</span> $39/mo</td>
+            <td><span class="sym-yes">✓</span> $75/mo</td>
+            <td><span class="sym-yes">✓</span> $195/mo</td>
+          </tr>
+          <tr>
+            <td>24/7 Access</td>
+            <td><span class="sym-yes">✓</span> Flex+ members</td>
+            <td><span class="sym-yes">✓</span> Suite plans only</td>
+            <td><span class="sym-yes">✓</span> All monthly members</td>
+            <td><span class="sym-partial">~</span> Contact for options</td>
+            <td><span class="sym-partial">~</span> Varies by plan</td>
+            <td><span class="sym-partial">~</span> Biz hours standard</td>
+          </tr>
+          <tr>
+            <td>Free Parking</td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Complimentary Coffee</td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span> Signature blend</td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Printing Included</td>
+            <td><span class="sym-yes">✓</span> (Flex tier)</td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-partial">~</span> Add-on/limited</td>
+            <td><span class="sym-partial">~</span> Not confirmed</td>
+          </tr>
+          <tr>
+            <td>Receptionist / Front Desk</td>
+            <td><span class="sym-no">✗</span></td>
+            <td><span class="sym-yes">✓</span> Suite plans</td>
+            <td><span class="sym-no">✗</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Mail Services</td>
+            <td><span class="sym-yes">✓</span> All plans</td>
+            <td><span class="sym-yes">✓</span> All plans</td>
+            <td><span class="sym-yes">✓</span> Private office+</td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+          </tr>
+          <tr>
+            <td>Dog Friendly</td>
+            <td><span class="sym-no">✗</span></td>
+            <td><span class="sym-no">✗</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-no">✗</span></td>
+            <td><span class="sym-no">✗</span></td>
+            <td><span class="sym-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Podcast Studio</td>
+            <td><span class="sym-no">✗</span></td>
+            <td><span class="sym-no">✗</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-yes">✓</span></td>
+            <td><span class="sym-no">✗</span></td>
+            <td><span class="sym-no">✗</span></td>
+          </tr>
+          <tr>
+            <td>Event Space</td>
+            <td><span class="sym-yes">✓</span> Up to 85</td>
+            <td><span class="sym-yes">✓</span> Up to 40</td>
+            <td><span class="sym-partial">~</span> Conf rooms only</td>
+            <td><span class="sym-yes">✓</span> Up to 40 (training)</td>
+            <td><span class="sym-partial">~</span> Meeting rooms</td>
+            <td><span class="sym-partial">~</span> Meeting rooms</td>
+          </tr>
+          <tr>
+            <td>National/Global Network</td>
+            <td><span class="sym-no">✗</span></td>
+            <td><span class="sym-no">✗</span></td>
+            <td><span class="sym-no">✗</span></td>
+            <td><span class="sym-yes">✓</span> 75+ locations</td>
+            <td><span class="sym-yes">✓</span> 3,000+ locations</td>
+            <td><span class="sym-partial">~</span> MI/IL/OH only</td>
+          </tr>
+          <tr>
+            <td>Contract Flexibility</td>
+            <td>M-to-M</td>
+            <td>M-to-M</td>
+            <td>M-to-M; 6-mo discount</td>
+            <td>Flexible, no long-term required</td>
+            <td>⚠️ Best price = 24 months</td>
+            <td>Flexible lease</td>
+          </tr>
+          <tr>
+            <td>Independent / Local</td>
+            <td><span class="sym-yes">✓</span> Local</td>
+            <td><span class="sym-yes">✓</span> Local</td>
+            <td><span class="sym-yes">✓</span> Local (2 locations)</td>
+            <td>Franchise (local owner)</td>
+            <td>Global Corp</td>
+            <td>Regional (MI/IL/OH)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.7rem;color:var(--ink-3);margin-top:0.5rem;">* Regus pricing shown is based on 24-month contracts. Month-to-month rates are higher. Contact each space for current rates.</p>
+  </div>
+
+  <div class="disclaimer">
+    <strong>⚠️ Pricing Disclaimer:</strong> All pricing was researched in May 2026 from publicly available sources including each space's official website, CoworkingCafe, CommercialCafe, PropertyShark, and LiquidSpace. Prices may have changed. Some plans list base rates only — actual pricing may vary by term length, team size, or availability. Always contact each space directly to confirm current rates, availability, and contract terms before signing.
+  </div>
+
+</div><!-- /main -->
+
+<script>
+  function filterCards(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.space-card').forEach(card => {
+      if (type === 'all') {
+        card.classList.remove('hidden');
+      } else {
+        if (card.dataset.type === type) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>
